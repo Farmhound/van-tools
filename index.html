@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Van Tools</title>
+<meta name="theme-color" content="#1B2A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Van Tools">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  html,body{margin:0;height:100%;background:#1B2A4A;overflow:hidden}
+  body{padding-top:env(safe-area-inset-top);box-sizing:border-box}
+  iframe{display:block;border:0;width:100%;height:100%;background:#F4F6FA}
+  #msg{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    font-family:Arial,sans-serif;color:#fff;text-align:center;padding:24px}
+  #msg a{background:#D4A017;color:#1B2A4A;padding:12px 18px;border-radius:8px;font-weight:bold;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="msg">Loading Van Tools…<a id="open" href="#" hidden>Open Van Tools</a></div>
+<iframe id="app" title="Van Power Tools" allow="clipboard-write"></iframe>
+<script>
+  // The Van Power Tools web app (Apps Script /exec link).
+  const APP_URL = 'https://script.google.com/macros/s/AKfycbzulRXYIKtQyyEsDEUuMX1TZZmHdfeGn9FcXE8cwZ3puFECrLzcpEvohkWUbjuEX-M/exec';
+  const url = APP_URL + location.search;          // passes on e.g. ?tab=transfer
+  const f = document.getElementById('app'), msg = document.getElementById('msg'), open = document.getElementById('open');
+  open.href = url;
+  f.onload = () => { msg.hidden = true; };
+  setTimeout(() => { open.hidden = false; }, 8000);  // fallback if it is slow to load
+  f.src = url;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
